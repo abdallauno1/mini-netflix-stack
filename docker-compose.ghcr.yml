@@ -1,0 +1,18 @@
+services:
+  backend:
+    image: ghcr.io/abdallauno1/mini-netflix-backend:latest
+    container_name: mini-netflix-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - JWT_SECRET=${JWT_SECRET}
+
+  frontend:
+    image: ghcr.io/abdallauno1/mini-netflix-frontend:latest
+    container_name: mini-netflix-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://backend:8000
+    depends_on:
+      - backend
